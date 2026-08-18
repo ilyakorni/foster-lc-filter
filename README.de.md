@@ -25,7 +25,8 @@ Die standardisierte Repository-Struktur ist wie folgt gegliedert:
 │   └── images/
 │       ├── calc_analytical_synthesis.png      # Screenshot des Mathcad-Berechnungsblatts
 │       ├── simulation_circuit_schematic.png   # Schaltplan des Filters in Micro-Cap
-│       └── simulation_frequency_response.png  # Amplituden- (dB) und Phasenfrequenzgang
+│       ├── simulation_frequency_response.png  # Amplituden- (dB) und Phasenfrequenzgang
+│       └── simulation_input_impedance.png     # Eingangsimpedanz |Z_in(f)| und Phasenfrequenzgang
 ├── .gitignore                                 # Ausschlussregeln für EDA-Zwischendateien und OS-Metadaten
 ├── LICENSE                                    # CERN Open Hardware Licence Version 2 - Permissive
 ├── README.de.md                               # Deutsche Dokumentation
@@ -102,27 +103,33 @@ Die 1. kanonische Foster-Struktur ist zwischen Quelle und Last geschaltet:
 
 In Micro-Cap wurde eine Kleinsignal-AC-Analyse im Frequenzbereich von 50 kHz bis 200 kHz durchgeführt.
 
+### 4.1. Amplituden- und Phasenfrequenzgang
+
 <p align="center">
   <img src="docs/images/simulation_frequency_response.png" alt="Micro-Cap Frequenzgang" width="700">
   <br>
   <em>Abbildung 3 — Amplituden- (dB(v(R2))) und Phasenfrequenzgang (ph(v(1))) des Filters</em>
 </p>
 
-### Analyse der Übertragungscharakteristik
+- **Übertragungsverhalten im Durchlassbereich**: Bei $f = 100.220\text{ kHz}$ beträgt die Ausgangsspannung an $R_2$ genau $-6.025\text{ dB}$. Unter Berücksichtigung des idealen Teilungsverhältnisses von $-6.021\text{ dB}$ liegt die Eigen-Einfügedämpfung unter $0.005\text{ dB}$.
+- **Dämpfung im Sperrbereich (Nullstelle)**: Bei $f = 110.063\text{ kHz}$ sinkt die Übertragung auf $-74.227\text{ dB}$ (über $68.201\text{ dB}$ relative Sperrdämpfung).
+- **Phasenverhalten**: Die Phasenkurve $\text{ph}(v(1))$ zeigt einen stetigen Nulldurchgang im Resonanzbereich ($1.828^\circ$ bei $100.220\text{ kHz}$ und $-0.136^\circ$ bei $110.063\text{ kHz}$).
 
-1. **Übertragungsverhalten im Durchlassbereich**:
-   - Bei $f = 100.220\text{ kHz}$ beträgt die Ausgangsspannung an $R_2$ genau $-6.025\text{ dB}$.
-   - Unter Berücksichtigung des Teilungsverhältnisses von $50\,\Omega / (50\,\Omega + 50\,\Omega) = 0.5$ ($-6.021\text{ dB}$) bei angepassten Abschlüssen liegt die Eigen-Einfügedämpfung des Filters unter $0.005\text{ dB}$, was eine präzise Anpassung bestätigt.
+### 4.2. Eingangsimpedanzanalyse $Z_{in}(f)$
 
-2. **Dämpfung im Sperrbereich (Nullstelle)**:
-   - Bei der Polfrequenz ($f = 110.063\text{ kHz}$) sinkt die Übertragung auf $-74.227\text{ dB}$.
-   - Die relative Sperrdämpfung beträgt mehr als $68.201\text{ dB}$.
+<p align="center">
+  <img src="docs/images/simulation_input_impedance.png" alt="Micro-Cap Eingangsimpedanz Zin(f)" width="700">
+  <br>
+  <em>Abbildung 4 — Frequenzabhängigkeit des Betrags der Eingangsimpedanz |v(1)/i(R1)| und der Phase ph(v(1))</em>
+</p>
 
-3. **Phasenverhalten**:
-   - Die Phasenkurve $\text{ph}(v(1))$ zeigt einen stetigen Nulldurchgang im Resonanzbereich ($1.828^\circ$ bei $100.220\text{ kHz}$ und $-0.136^\circ$ bei $110.063\text{ kHz}$), was der theoretischen Foster-Reaktanzsynthese entspricht.
-
-4. **Übereinstimmung von Theorie und Simulation**:
-   - Die analytisch ermittelte Polfrequenz ($110.000\text{ kHz}$) stimmt mit dem numerischen Minimum ($110.063\text{ kHz}$) mit einer Abweichung von unter $0.06\%$ überein.
+Die Eingangsimpedanzkennlinie $Z_{in}(f) = |v(1)/i(R_1)|$ bestätigt die Auslegungskriterien:
+1. **Impedanzanpassungspunkt ($f_Z = 95\text{ kHz}$)**:
+   - Bei $f = 95.008\text{ kHz}$ beträgt der Eingangsimpedanzbetrag $|Z_{in}| = 49.942\,\Omega$, was exakt dem Nennwellenwiderstand $Z_0 = 50\,\Omega$ entspricht (Abweichung unter $0.12\%$).
+2. **Serien-Nullstelle ($f_0 = 100\text{ kHz}$)**:
+   - Bei $f = 100.055\text{ kHz}$ sinkt die Impedanz auf $|Z_{in}| = 1.220\,\Omega \approx 0\,\Omega$, wodurch eine nahezu verlustfreie Leistungsübertragung an die Last erfolgt.
+3. **Polfrequenz ($f_p = 110\text{ kHz}$)**:
+   - Bei $110\text{ kHz}$ strebt die Impedanz gegen unendlich ($|Z_{in}| \to \infty$) infolge der Antiresonanz des Schwingkreises $L_1 \parallel C_2$.
 
 ---
 

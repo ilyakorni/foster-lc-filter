@@ -25,7 +25,8 @@ The standardized repository structure is organized as follows:
 │   └── images/
 │       ├── calc_analytical_synthesis.png      # Screenshot of the Mathcad calculation sheet
 │       ├── simulation_circuit_schematic.png   # Micro-Cap circuit schematic diagram
-│       └── simulation_frequency_response.png  # Magnitude (dB) and Phase frequency response plots
+│       ├── simulation_frequency_response.png  # Magnitude (dB) and Phase frequency response plots
+│       └── simulation_input_impedance.png     # Input impedance magnitude |Z_in(f)| and phase plots
 ├── .gitignore                                 # Git ignore patterns for EDA temporary files and OS metadata
 ├── LICENSE                                    # CERN Open Hardware Licence Version 2 - Permissive
 ├── README.de.md                               # German localized documentation
@@ -100,7 +101,9 @@ The 1st Foster canonical form network is configured between matched source and l
 
 ## 4. Simulation Results
 
-Small-signal AC frequency analysis was performed across the 50 kHz to 200 kHz band.
+Comprehensive small-signal AC frequency analysis was carried out in Micro-Cap across the 50 kHz to 200 kHz band.
+
+### 4.1. Transmission and Phase Response
 
 <p align="center">
   <img src="docs/images/simulation_frequency_response.png" alt="Micro-Cap Frequency Response" width="700">
@@ -108,21 +111,25 @@ Small-signal AC frequency analysis was performed across the 50 kHz to 200 kHz ba
   <em>Figure 3 — Magnitude response (dB(v(R2))) and phase response (ph(v(1)))</em>
 </p>
 
-### Performance Evaluation
+- **Passband Transmission**: At $f = 100.220\text{ kHz}$, the output voltage across $R_2$ is $-6.025\text{ dB}$. After subtracting the nominal matched voltage divider level of $-6.021\text{ dB}$, net insertion loss is under $0.005\text{ dB}$.
+- **Stopband Rejection at Transmission Zero**: At $f = 110.063\text{ kHz}$, transmission drops to $-74.227\text{ dB}$, providing $68.201\text{ dB}$ of relative rejection.
+- **Phase Response**: The $\text{ph}(v(1))$ characteristic exhibits a smooth zero-crossing around antiresonance ($1.828^\circ$ at $100.220\text{ kHz}$ and $-0.136^\circ$ at $110.063\text{ kHz}$).
 
-1. **Passband Transmission**:
-   - At $f = 100.220\text{ kHz}$, the output voltage across $R_2$ is $-6.025\text{ dB}$.
-   - Accounting for the ideal matched divider $50\,\Omega / (50\,\Omega + 50\,\Omega) = 0.5$ ($-6.021\text{ dB}$), intrinsic filter insertion loss is under $0.005\text{ dB}$.
+### 4.2. Input Impedance Analysis $Z_{in}(f)$
 
-2. **Stopband Attenuation at the Transmission Zero**:
-   - At the pole frequency ($f = 110.063\text{ kHz}$), transmission drops to $-74.227\text{ dB}$.
-   - Relative rejection exceeds $68.201\text{ dB}$.
+<p align="center">
+  <img src="docs/images/simulation_input_impedance.png" alt="Micro-Cap Input Impedance Zin(f)" width="700">
+  <br>
+  <em>Figure 4 — Magnitude of input impedance |v(1)/i(R1)| and input phase response ph(v(1))</em>
+</p>
 
-3. **Phase Behavior**:
-   - Phase curve $\text{ph}(v(1))$ exhibits zero-crossing near the antiresonance region ($1.828^\circ$ at $100.220\text{ kHz}$ and $-0.136^\circ$ at $110.063\text{ kHz}$), confirming the theoretical Foster reactance synthesis.
-
-4. **Convergence**:
-   - The theoretical pole frequency ($110.000\text{ kHz}$) and numerical minimum ($110.063\text{ kHz}$) deviate by less than $0.06\%$.
+The input impedance characteristic $Z_{in}(f) = |v(1)/i(R_1)|$ directly verifies the analytical Foster design criteria:
+1. **Impedance Matching Point ($f_Z = 95\text{ kHz}$)**:
+   - At $f = 95.008\text{ kHz}$, the input impedance is $|Z_{in}| = 49.942\,\Omega$, matching the specified nominal characteristic impedance $Z_0 = 50\,\Omega$ within $0.12\%$.
+2. **Series Zero Point ($f_0 = 100\text{ kHz}$)**:
+   - At the passband operating frequency ($f = 100.055\text{ kHz}$), the impedance drops to $|Z_{in}| = 1.220\,\Omega \approx 0\,\Omega$, enabling full power transmission into the load.
+3. **Infinite Impedance Pole ($f_p = 110\text{ kHz}$)**:
+   - Near $110\text{ kHz}$, $|Z_{in}| \to \infty$ due to the parallel resonance of the $L_1 \parallel C_2$ tank, producing a deep attenuation notch.
 
 ---
 
