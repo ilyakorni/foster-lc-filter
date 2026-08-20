@@ -2,11 +2,11 @@
   <a href="README.md">Русский</a> | <b>English</b> | <a href="README.de.md">Deutsch</a>
 </p>
 
-# Foster 1st Canonical Form LC Filter (100 kHz)
+# Dual-Section LC Filter Based on Foster's 1st Canonical Form
 
 This repository contains the analytical synthesis of a reactive one-port network using Foster's 1st canonical form (Mathcad) and circuit simulation verification (Micro-Cap). 
 
-The device is an LC filter section with a 50 Ohm system impedance, 100 kHz passband operation, and a transmission zero (notch) at 110 kHz, synthesized via partial fraction expansion of the reactance function $Z(s)$ according to Foster's reactance theorem.
+The device is a dual-section LC filter structure with a 50 Ohm system impedance and two attenuation poles (transmission zeroes) at 90 kHz and 110 kHz, synthesized via partial fraction expansion of the reactance function $Z(s)$ according to Foster's reactance theorem.
 
 ---
 
@@ -23,9 +23,11 @@ The standardized repository structure is organized as follows:
 │   └── elliptic_notch_filter.cir              # Circuit schematic and AC simulation in Micro-Cap 12
 ├── docs/
 │   └── images/
-│       ├── calc_analytical_synthesis.png      # Screenshot of the Mathcad calculation sheet
+│       ├── calc_analytical_synthesis.png      # Screenshot of the Mathcad calculation sheet (combined)
+│       ├── calc_analytical_synthesis_1.png    # Mathcad listing: initial frequencies and scaling factor A
+│       ├── calc_analytical_synthesis_2.png    # Mathcad listing: pole residues and component values
 │       ├── simulation_circuit_schematic.png   # Micro-Cap circuit schematic diagram
-│       ├── simulation_frequency_response.png  # Magnitude (dB) and Phase frequency response plots
+│       ├── simulation_frequency_response.png  # Magnitude (dB) frequency response plot
 │       └── simulation_input_impedance.png     # Input impedance magnitude |Z_in(f)| and phase plots
 ├── .gitignore                                 # Git ignore patterns for EDA temporary files and OS metadata
 ├── LICENSE                                    # CERN Open Hardware Licence Version 2 - Permissive
@@ -38,45 +40,56 @@ The standardized repository structure is organized as follows:
 
 ## 2. Analytical Calculation & Foster Synthesis
 
-According to Foster's reactance theorem, the driving-point impedance $Z(s)$ of the reactive network is expressed in the 1st Foster canonical form (series connection of a capacitor and parallel LC resonant tanks):
+According to Foster's reactance theorem, the driving-point impedance $Z(s)$ of the dual-section reactive network is expressed in the 1st Foster canonical form (series connection of capacitors and parallel LC resonant tanks):
 
-$$Z(s) = \frac{\alpha_0}{s} + \frac{2\alpha_2 s}{s^2 + \omega_2^2} = \frac{1}{s C_0} + \frac{1}{s C_2 + \frac{1}{s L_2}}$$
+$$Z(s) = rac{lpha_0}{s} + rac{2lpha_2 s}{s^2 + \omega_2^2} + rac{lpha_{02}}{s} + rac{2lpha_{22} s}{s^2 + \omega_4^2} = rac{1}{s C_0} + rac{1}{s C_2 + rac{1}{s L_2}} + rac{1}{s C_{02}} + rac{1}{s C_{22} + rac{1}{s L_{22}}}$$
 
 ### Design Specifications
-- Reference passband frequency: $f_0 = 100\text{ kHz}$ ($100 \cdot 10^3\text{ Hz}$)
-- Characteristic system impedance: $Z_0 = 50\,\Omega$
-- Cutoff frequency: $f_c = 90\text{ kHz}$ ($90 \cdot 10^3\text{ Hz}$)
-- Matching characteristic frequency: $f_Z = 95\text{ kHz}$ ($95 \cdot 10^3\text{ Hz}$)
-- Attenuation pole frequency (notch): $f_p = 110\text{ kHz}$ ($110 \cdot 10^3\text{ Hz}$)
+- Characteristic system impedance: $Z = 50\,\Omega$
+- **Section 1 parameters:**
+  - $f_0 = 70	ext{ kHz}$ ($70 \cdot 10^3	ext{ Hz}$)
+  - $f_1 = 75	ext{ kHz}$ ($75 \cdot 10^3	ext{ Hz}$)
+  - $f_2 = 90	ext{ kHz}$ ($90 \cdot 10^3	ext{ Hz}$) — first attenuation pole
+- **Section 2 parameters:**
+  - $f_r = 95	ext{ kHz}$ ($95 \cdot 10^3	ext{ Hz}$) — matching frequency
+  - $f_3 = 100	ext{ kHz}$ ($100 \cdot 10^3	ext{ Hz}$)
+  - $f_4 = 110	ext{ kHz}$ ($110 \cdot 10^3	ext{ Hz}$) — second attenuation pole
 
 ### Mathematical Derivation
 
 1. Angular frequencies:
-   $$\omega_Z = 2\pi \cdot f_Z = 5.969 \cdot 10^5\text{ rad/s}$$
-   $$\omega_1 = 2\pi \cdot f_0 = 6.283 \cdot 10^5\text{ rad/s}$$
-   $$\omega_0 = 2\pi \cdot f_c = 5.655 \cdot 10^5\text{ rad/s}$$
-   $$\omega_2 = 2\pi \cdot f_p = 6.912 \cdot 10^5\text{ rad/s}$$
+   $$\omega_0 = 2\pi \cdot f_0 = 4.398 \cdot 10^5	ext{ rad/s}$$
+   $$\omega_1 = 2\pi \cdot f_1 = 4.712 \cdot 10^5	ext{ rad/s}$$
+   $$\omega_2 = 2\pi \cdot f_2 = 5.655 \cdot 10^5	ext{ rad/s}$$
+   $$\omega_r = 2\pi \cdot f_r = 5.969 \cdot 10^5	ext{ rad/s}$$
+   $$\omega_3 = 2\pi \cdot f_3 = 6.283 \cdot 10^5	ext{ rad/s}$$
+   $$\omega_4 = 2\pi \cdot f_4 = 6.912 \cdot 10^5	ext{ rad/s}$$
 
 2. Scaling parameter $A$:
-   $$A = \omega_Z \cdot Z_0 \cdot \frac{\omega_Z^2 - \omega_2^2}{\omega_Z^2 - \omega_1^2} = 9.413 \cdot 10^7$$
+   $$A = \omega_r \cdot Z \cdot rac{(\omega_0^2 - \omega_1^2)(\omega_r^2 - \omega_3^2)}{(\omega_0^2 - \omega_2^2)(\omega_r^2 - \omega_4^2)} = 2.144 \cdot 10^6$$
 
-3. Residues at poles $\alpha_0$ and $\alpha_2$:
-   $$\alpha_0 = A \cdot \frac{\omega_1^2}{\omega_2^2} = 7.779 \cdot 10^7\text{ rad/s}\cdot\Omega$$
-   $$\alpha_2 = \frac{A}{2} \left(1 - \frac{\omega_1^2}{\omega_2^2}\right) = 8.168 \cdot 10^6\text{ rad/s}\cdot\Omega$$
+3. Residues at poles:
+   - For Section 1 (pole $\omega_2$):
+     $$lpha_0 = A \cdot rac{\omega_1^2}{\omega_2^2} = 1.489 \cdot 10^6	ext{ rad/s}\cdot\Omega$$
+     $$lpha_2 = rac{A}{2} \left(1 - rac{\omega_1^2}{\omega_2^2}ight) = 3.276 \cdot 10^5	ext{ rad/s}\cdot\Omega$$
+   - For Section 2 (pole $\omega_4$):
+     $$lpha_{02} = A \cdot rac{\omega_3^2}{\omega_4^2} = 1.772 \cdot 10^6	ext{ rad/s}\cdot\Omega$$
+     $$lpha_{22} = rac{A}{2} \left(1 - rac{\omega_3^2}{\omega_4^2}ight) = 1.860 \cdot 10^5	ext{ rad/s}\cdot\Omega$$
 
 4. Foster canonical component values:
-   - Series capacitor:
-     $$C_0 = \frac{1}{\alpha_0} = 12.855 \cdot 10^{-9}\text{ F} = 12.855\text{ nF}$$
-   - Parallel tank capacitor:
-     $$C_2 = \frac{1}{2 \cdot \alpha_2} = 61.214 \cdot 10^{-9}\text{ F} = 61.214\text{ nF}$$
-   - Parallel tank inductor:
-     $$L_2 = \frac{2 \cdot \alpha_2}{\omega_2^2} = 34.198 \cdot 10^{-6}\text{ H} = 34.198\text{ }\mu\text{H}$$
-
-Resonant frequency of the $L_2 \parallel C_2$ tank:
-$$f_{\text{res}} = \frac{1}{2\pi \sqrt{L_2 \cdot C_2}} = 110.000\text{ kHz}$$
+   - **Section 1:**
+     - Series capacitor: $C_0 = rac{1}{lpha_0} = 671.648	ext{ nF}$
+     - Parallel tank capacitor: $C_2 = rac{1}{2 \cdot lpha_2} = 1.526\,\mu	ext{F}$
+     - Parallel tank inductor: $L_2 = rac{2 \cdot lpha_2}{\omega_2^2} = 2.049\,\mu	ext{H}$
+     - Tank 1 resonant frequency: $f_{	ext{res1}} = rac{1}{2\pi \sqrt{L_2 \cdot C_2}} = 90.000	ext{ kHz}$
+   - **Section 2:**
+     - Series capacitor: $C_{02} = rac{1}{lpha_{02}} = 564.371	ext{ nF}$
+     - Parallel tank capacitor: $C_{22} = rac{1}{2 \cdot lpha_{22}} = 2.687\,\mu	ext{F}$
+     - Parallel tank inductor: $L_{22} = rac{2 \cdot lpha_{22}}{\omega_4^2} = 778.95	ext{ nH} = 0.779\,\mu	ext{H}$
+     - Tank 2 resonant frequency: $f_{	ext{res2}} = rac{1}{2\pi \sqrt{L_{22} \cdot C_{22}}} = 110.000	ext{ kHz}$
 
 <p align="center">
-  <img src="docs/images/calc_analytical_synthesis.png" alt="Mathcad Foster Synthesis Calculation" width="400">
+  <img src="docs/images/calc_analytical_synthesis.png" alt="Mathcad Foster Synthesis Calculation" width="600">
   <br>
   <em>Figure 1 — Foster synthesis derivation worksheet in Mathcad</em>
 </p>
@@ -85,16 +98,20 @@ $$f_{\text{res}} = \frac{1}{2\pi \sqrt{L_2 \cdot C_2}} = 110.000\text{ kHz}$$
 
 ## 3. Micro-Cap Circuit Implementation
 
-The 1st Foster canonical form network is configured between matched source and load terminations:
+The dual-section Foster network is configured between matched source and load terminations:
 - **Signal Generator**: AC source $V_1$ with internal resistance $R_1 = 50\,\Omega$.
-- **Series Foster Branch**: Capacitor $C_1 = C_0 = 12.855\text{ nF}$.
-- **Parallel Foster Resonant Branch**: Tank formed by $L_1 = 34.198\,\mu\text{H}$ and $C_2 = 61.214\text{ nF}$, yielding infinite impedance at $110\text{ kHz}$.
+- **Section 1**:
+  - Series capacitor: $C_1 = 671.648	ext{ nF}$
+  - Parallel resonant tank: $L_1 = 2.049\,\mu	ext{H}$ and $C_5 = 1.526\,\mu	ext{F}$ ($f_{p1} = 90	ext{ kHz}$)
+- **Section 2**:
+  - Series capacitor: $C_3 = 564.371	ext{ nF}$
+  - Parallel resonant tank: $L_2 = 778.95	ext{ nH}$ and $C_4 = 2.687\,\mu	ext{F}$ ($f_{p2} = 110	ext{ kHz}$)
 - **Load**: Matched termination $R_2 = 50\,\Omega$.
 
 <p align="center">
-  <img src="docs/images/simulation_circuit_schematic.png" alt="Micro-Cap Circuit Schematic" width="500">
+  <img src="docs/images/simulation_circuit_schematic.png" alt="Micro-Cap Circuit Schematic" width="550">
   <br>
-  <em>Figure 2 — Foster filter section schematic in Micro-Cap</em>
+  <em>Figure 2 — Dual-section Foster filter schematic in Micro-Cap</em>
 </p>
 
 ---
@@ -103,19 +120,19 @@ The 1st Foster canonical form network is configured between matched source and l
 
 Comprehensive small-signal AC frequency analysis was carried out in Micro-Cap across the 50 kHz to 200 kHz band.
 
-### 4.1. Transmission and Phase Response
+### 4.1. Magnitude Frequency Response
 
 <p align="center">
   <img src="docs/images/simulation_frequency_response.png" alt="Micro-Cap Frequency Response" width="700">
   <br>
-  <em>Figure 3 — Magnitude response (dB(v(R2))) and phase response (ph(v(1)))</em>
+  <em>Figure 3 — Magnitude frequency response (dB(v(R2)))</em>
 </p>
 
-- **Passband Transmission**: At $f = 100.220\text{ kHz}$, the output voltage across $R_2$ is $-6.025\text{ dB}$. After subtracting the nominal matched voltage divider level of $-6.021\text{ dB}$, net insertion loss is under $0.005\text{ dB}$.
-- **Stopband Rejection at Transmission Zero**: At $f = 110.063\text{ kHz}$, transmission drops to $-74.227\text{ dB}$, providing $68.201\text{ dB}$ of relative rejection.
-- **Phase Response**: The $\text{ph}(v(1))$ characteristic exhibits a smooth zero-crossing around antiresonance ($1.828^\circ$ at $100.220\text{ kHz}$ and $-0.136^\circ$ at $110.063\text{ kHz}$).
+- **First Transmission Zero**: At $f = 90.071	ext{ kHz}$, transmission level drops to $-25.897	ext{ dB}$.
+- **Second Transmission Zero**: At $f = 110.069	ext{ kHz}$, transmission level drops to $-26.536	ext{ dB}$.
+- **Notch Delta**: Across the $\Delta f = 19.998	ext{ kHz}$ notch span, the attenuation variation is only $\Delta = -381.433	ext{ mdB}$.
 
-### 4.2. Input Impedance Analysis $Z_{in}(f)$
+### 4.2. Input Impedance Analysis $Z_{in}(f)$ and Phase
 
 <p align="center">
   <img src="docs/images/simulation_input_impedance.png" alt="Micro-Cap Input Impedance Zin(f)" width="700">
@@ -123,13 +140,11 @@ Comprehensive small-signal AC frequency analysis was carried out in Micro-Cap ac
   <em>Figure 4 — Magnitude of input impedance |v(1)/i(R1)| and input phase response ph(v(1))</em>
 </p>
 
-The input impedance characteristic $Z_{in}(f) = |v(1)/i(R_1)|$ directly verifies the analytical Foster design criteria:
-1. **Impedance Matching Point ($f_Z = 95\text{ kHz}$)**:
-   - At $f = 95.008\text{ kHz}$, the input impedance is $|Z_{in}| = 49.942\,\Omega$, matching the specified nominal characteristic impedance $Z_0 = 50\,\Omega$ within $0.12\%$.
-2. **Series Zero Point ($f_0 = 100\text{ kHz}$)**:
-   - At the passband operating frequency ($f = 100.055\text{ kHz}$), the impedance drops to $|Z_{in}| = 1.220\,\Omega \approx 0\,\Omega$, enabling full power transmission into the load.
-3. **Infinite Impedance Pole ($f_p = 110\text{ kHz}$)**:
-   - Near $110\text{ kHz}$, $|Z_{in}| \to \infty$ due to the parallel resonance of the $L_1 \parallel C_2$ tank, producing a deep attenuation notch.
+The input impedance characteristic $Z_{in}(f) = |v(1)/i(R_1)|$ directly verifies the analytical design criteria:
+1. **Matching Frequency ($f_r = 95	ext{ kHz}$)**:
+   - At $f = 95.000	ext{ kHz}$, the input impedance is $|Z_{in}| = 52.021\,\Omega$ (closely matching the system $50\,\Omega$ characteristic impedance) with phase $	ext{ph}(v(1)) = -7.851^\circ$.
+2. **High-Frequency Region ($f = 200	ext{ kHz}$)**:
+   - At $f = 200.000	ext{ kHz}$, the input impedance remains $|Z_{in}| = 50.135\,\Omega$ with phase $	ext{ph}(v(1)) = -2.098^\circ$, verifying wideband termination performance.
 
 ---
 

@@ -7,7 +7,7 @@ Shape Version=11.00
 Screen=1920,1080
 MCAPVersion=12.2.0.5
 Key ID=Demo
-NLCnt=24
+NLCnt=37
 TXCnt=0
 
 [shapedef]
@@ -96,7 +96,7 @@ Name=Capacitor
 Definition=Capacitor
 Shape=Capacitor
 Mask=7681
-Used=29
+Used=32
 memo=Capacitor
 Label Offset=16,12,12,12
 PinCnt=2
@@ -108,7 +108,7 @@ Name=Inductor
 Definition=Inductor
 Shape=Inductor
 Mask=6657
-Used=38
+Used=39
 memo=Inductor
 Label Offset=18,9,11,12
 PinCnt=2
@@ -120,7 +120,7 @@ Name=Resistor
 Definition=Resistor
 Shape=Resistor
 Mask=6913
-Used=166
+Used=168
 memo=Resistor
 Label Offset=18,6,8,11
 PinCnt=2
@@ -151,7 +151,7 @@ PinCnt=1
 Pin="PinA",0,0,-3,-7
 
 [Circuit]
-Window Placement=2,3, -1,-1, -9,-38, 0,0,976,368
+Window Placement=2,3, -1,-1, -9,-38, 0,0,827,368
 Default Object=Color=#000080
 Default Object Font=Height=-15,FStyle=0,Color=#000080,Name=Arial
 Default Object Apply Border To Text=No
@@ -163,10 +163,10 @@ PowerFormat=3
 PathDelayFormat=3
 WarningFormat=3
 GridTextFormulaFormat=3
-Window Placement in Transient Analysis=2,3, -1,-1, -9,-38, 104,104,1760,670
-Window Placement in Transient Probe=0,1, -1,-1, -8,-31, 958,0,1916,906
-Window Placement in AC Analysis=2,3, -1,-1, -9,-38, 32,32,1664,654
-Window Placement in AC Probe=0,1, -1,-1, -9,-38, 949,0,1898,888
+Window Placement in Transient Analysis=2,3, -1,-1, -9,-38, 0,104,1023,670
+Window Placement in Transient Probe=0,1, -1,-1, -8,-31, 958,0,1916,804
+Window Placement in AC Analysis=2,3, -1,-1, -9,-38, 0,32,1020,654
+Window Placement in AC Probe=0,1, -1,-1, -9,-38, 791,2,1886,802
 SpiceType=AMBIGUOUS
 Title_Block_Border=None
 Title_Block=False
@@ -192,27 +192,8 @@ V=C1
 Style=8192
 
 [Attr]
-ON=-46,-24,CAPACITANCE
-V=12.855n
-Style=8192
-
-[Attr]
-ON=0,0,PACKAGE
-V
-
-[Comp]
-Name=Capacitor
-Px=456,344
-Rot=6
-
-[Attr]
-ON=-33,-36,PART
-V=C2
-Style=8192
-
-[Attr]
-ON=-49,-23,CAPACITANCE
-V=61.214n
+ON=-54,-24,CAPACITANCE
+V=671.648n
 Style=8192
 
 [Attr]
@@ -231,7 +212,7 @@ Style=8192
 
 [Attr]
 ON=-42,28,INDUCTANCE
-V=34.198u
+V=2.049u
 Style=8192
 
 [Attr]
@@ -264,12 +245,6 @@ Pxs=456,408,464,408
 
 [Wire]
 Pxs=312,376,344,376
-
-[Wire]
-Pxs=464,376,520,376
-
-[Wire]
-Pxs=464,376,464,408
 
 [Comp]
 Name=Resistor
@@ -348,7 +323,7 @@ Rot=7
 
 [Comp]
 Name=Resistor
-Px=520,448
+Px=664,464
 Rot=3
 
 [Attr]
@@ -366,21 +341,133 @@ ON=0,0,PACKAGE
 V
 
 [Wire]
-Pxs=520,376,520,400
+Pxs=664,376,664,416
 
 [Comp]
 Name=Ground
-Px=520,496
+Px=664,512
 Rot=7
 
 [Wire]
-Pxs=520,448,520,496
+Pxs=664,464,664,512
 
 [Wire]
 Pxs=312,432,312,440
 
 [Wire]
 Pxs=312,488,312,496
+
+[Comp]
+Name=Capacitor
+Px=520,376
+Rot=6
+
+[Attr]
+ON=-31,-37,PART
+V=C3
+Style=8192
+
+[Attr]
+ON=-46,-24,CAPACITANCE
+V=564.371n
+Style=8192
+
+[Attr]
+ON=0,0,PACKAGE
+V
+
+[Comp]
+Name=Capacitor
+Px=592,344
+Rot=6
+
+[Attr]
+ON=-33,-36,PART
+V=C4
+Style=8192
+
+[Attr]
+ON=-49,-23,CAPACITANCE
+V=2.687u
+Style=8192
+
+[Attr]
+ON=0,0,PACKAGE
+V
+
+[Comp]
+Name=Inductor
+Px=592,408
+Rot=2
+
+[Attr]
+ON=-28,12,PART
+V=L2
+Style=8192
+
+[Attr]
+ON=-42,28,INDUCTANCE
+V=778.95n
+Style=8192
+
+[Attr]
+ON=0,0,PACKAGE
+V
+
+[Wire]
+Pxs=520,376,536,376
+
+[Wire]
+Pxs=536,344,536,376
+
+[Wire]
+Pxs=536,376,536,408
+
+[Wire]
+Pxs=536,344,544,344
+
+[Wire]
+Pxs=536,408,544,408
+
+[Wire]
+Pxs=600,344,600,376
+
+[Wire]
+Pxs=592,344,600,344
+
+[Wire]
+Pxs=592,408,600,408
+
+[Wire]
+Pxs=464,376,472,376
+
+[Wire]
+Pxs=464,376,464,408
+
+[Wire]
+Pxs=600,376,664,376
+
+[Wire]
+Pxs=600,376,600,408
+
+[Comp]
+Name=Capacitor
+Px=456,344
+Rot=6
+
+[Attr]
+ON=-33,-36,PART
+V=C5
+Style=8192
+
+[Attr]
+ON=-49,-23,CAPACITANCE
+V=1.526u
+Style=8192
+
+[Attr]
+ON=0,0,PACKAGE
+V
 
 [Schematic]
 CurrentSection 0=0
@@ -579,9 +666,9 @@ PrinterScale=1
 Scale 0=1
 Scale 1=1
 Scale 2=1
-SB 3=107,243
+SB 3=149,218
 Scale 3=0.5
-Px=520,427
+Px=308,417
 WinBackGround Color=#FFFFFF
 Select Color=#FF0000
 Anchor Color=#000000
@@ -709,13 +796,13 @@ SimulationLog=True
 
 [Transient]
 WinID=1
-Window Placement=2,3, -1,-1, -9,-38, 104,104,1760,670
+Window Placement=2,3, -1,-1, -9,-38, 0,104,1023,670
 Font=Height=-19,FStyle=0,Color=#0000FF,Name=Arial
 WinBackGround Color=#FFFFFF
 Select Color=#FF0000
 Anchor Color=#000000
 Select Box Color=#000080
-Window Placement in Probe=0,1, -1,-1, 0,0, 0,0,958,892
+Window Placement in Probe=0,1, -1,-1, 0,0, 0,0,958,804
 Title
 AutoTitle=Yes
 Grid Color=#808080
@@ -936,13 +1023,13 @@ Name="Main"
 
 [AC]
 WinID=2
-Window Placement=2,3, -1,-1, -9,-38, 32,32,1664,654
+Window Placement=2,3, -1,-1, -9,-38, 0,32,1020,654
 Font=Height=-19,FStyle=0,Color=#0000FF,Name=Arial
 WinBackGround Color=#FFFFFF
 Select Color=#FF0000
 Anchor Color=#000000
 Select Box Color=#000080
-Window Placement in Probe=0,1, -1,-1, 0,0, 0,0,949,906
+Window Placement in Probe=0,1, -1,-1, 0,0, 0,0,999,800
 Title
 AutoTitle=Yes
 Grid Color=#808080
@@ -2717,12 +2804,13 @@ Analysis=AC
 Plt=1
 AliasID=1
 XExp=F
-YExp=db(v(r2))
+YExp=v(1)/i(r1)
 XRng=200000,50000
-YRng=25,-100
-Options=LINEARY
+YRng=4000
+Options=LINEARX,LINEARY
 Range Grid X=30000
-Range Grid Y=25
+Range Grid Y=800
+Range Bold Y=10
 Enable=Enable
 Line Color=#0000FF
 Text Color=#0000FF
@@ -2746,7 +2834,7 @@ XExp=F
 YExp=ph(v(1))
 XRng=200000,50000
 YRng=30,-20
-Options=LINEARY
+Options=LINEARX,LINEARY
 Range Grid X=30000
 Range Grid Y=10
 Enable=Enable
@@ -2766,8 +2854,15 @@ NOFmtY=3E
 
 [WaveForm]
 Analysis=AC
-AliasID=-1
+Plt=3
+AliasID=3
+XExp=F
+YExp=db(v(r2))
+XRng=200000,50000
+YRng=25,-100
 Options=LINEARY
+Range Grid X=30000
+Range Grid Y=25
 Enable=DontRun
 Line Color=#008000
 Text Color=#008000
