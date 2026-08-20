@@ -42,51 +42,59 @@ The standardized repository structure is organized as follows:
 
 According to Foster's reactance theorem, the driving-point impedance $Z(s)$ of the dual-section reactive network is expressed in the 1st Foster canonical form (series connection of capacitors and parallel LC resonant tanks):
 
-$$Z(s) = rac{lpha_0}{s} + rac{2lpha_2 s}{s^2 + \omega_2^2} + rac{lpha_{02}}{s} + rac{2lpha_{22} s}{s^2 + \omega_4^2} = rac{1}{s C_0} + rac{1}{s C_2 + rac{1}{s L_2}} + rac{1}{s C_{02}} + rac{1}{s C_{22} + rac{1}{s L_{22}}}$$
+$$Z(s) = \frac{\alpha_0}{s} + \frac{2\alpha_2 s}{s^2 + \omega_2^2} + \frac{\alpha_{02}}{s} + \frac{2\alpha_{22} s}{s^2 + \omega_4^2} = \frac{1}{s C_0} + \frac{1}{s C_2 + \frac{1}{s L_2}} + \frac{1}{s C_{02}} + \frac{1}{s C_{22} + \frac{1}{s L_{22}}}$$
 
 ### Design Specifications
 - Characteristic system impedance: $Z = 50\,\Omega$
 - **Section 1 parameters:**
-  - $f_0 = 70	ext{ kHz}$ ($70 \cdot 10^3	ext{ Hz}$)
-  - $f_1 = 75	ext{ kHz}$ ($75 \cdot 10^3	ext{ Hz}$)
-  - $f_2 = 90	ext{ kHz}$ ($90 \cdot 10^3	ext{ Hz}$) — first attenuation pole
+  - $f_0 = 70\text{ kHz}$ ($70 \cdot 10^3\text{ Hz}$)
+  - $f_1 = 75\text{ kHz}$ ($75 \cdot 10^3\text{ Hz}$)
+  - $f_2 = 90\text{ kHz}$ ($90 \cdot 10^3\text{ Hz}$) — first attenuation pole
 - **Section 2 parameters:**
-  - $f_r = 95	ext{ kHz}$ ($95 \cdot 10^3	ext{ Hz}$) — matching frequency
-  - $f_3 = 100	ext{ kHz}$ ($100 \cdot 10^3	ext{ Hz}$)
-  - $f_4 = 110	ext{ kHz}$ ($110 \cdot 10^3	ext{ Hz}$) — second attenuation pole
+  - $f_r = 95\text{ kHz}$ ($95 \cdot 10^3\text{ Hz}$) — matching frequency
+  - $f_3 = 100\text{ kHz}$ ($100 \cdot 10^3\text{ Hz}$)
+  - $f_4 = 110\text{ kHz}$ ($110 \cdot 10^3\text{ Hz}$) — second attenuation pole
 
 ### Mathematical Derivation
 
 1. Angular frequencies:
-   $$\omega_0 = 2\pi \cdot f_0 = 4.398 \cdot 10^5	ext{ rad/s}$$
-   $$\omega_1 = 2\pi \cdot f_1 = 4.712 \cdot 10^5	ext{ rad/s}$$
-   $$\omega_2 = 2\pi \cdot f_2 = 5.655 \cdot 10^5	ext{ rad/s}$$
-   $$\omega_r = 2\pi \cdot f_r = 5.969 \cdot 10^5	ext{ rad/s}$$
-   $$\omega_3 = 2\pi \cdot f_3 = 6.283 \cdot 10^5	ext{ rad/s}$$
-   $$\omega_4 = 2\pi \cdot f_4 = 6.912 \cdot 10^5	ext{ rad/s}$$
+   $$\omega_0 = 2\pi \cdot f_0 = 4.398 \cdot 10^5\text{ rad/s}$$
+   $$\omega_1 = 2\pi \cdot f_1 = 4.712 \cdot 10^5\text{ rad/s}$$
+   $$\omega_2 = 2\pi \cdot f_2 = 5.655 \cdot 10^5\text{ rad/s}$$
+   $$\omega_r = 2\pi \cdot f_r = 5.969 \cdot 10^5\text{ rad/s}$$
+   $$\omega_3 = 2\pi \cdot f_3 = 6.283 \cdot 10^5\text{ rad/s}$$
+   $$\omega_4 = 2\pi \cdot f_4 = 6.912 \cdot 10^5\text{ rad/s}$$
 
 2. Scaling parameter $A$:
-   $$A = \omega_r \cdot Z \cdot rac{(\omega_0^2 - \omega_1^2)(\omega_r^2 - \omega_3^2)}{(\omega_0^2 - \omega_2^2)(\omega_r^2 - \omega_4^2)} = 2.144 \cdot 10^6$$
+   $$A = \omega_r \cdot Z \cdot \frac{(\omega_0^2 - \omega_1^2)(\omega_r^2 - \omega_3^2)}{(\omega_0^2 - \omega_2^2)(\omega_r^2 - \omega_4^2)} = 2.144 \cdot 10^6$$
 
 3. Residues at poles:
    - For Section 1 (pole $\omega_2$):
-     $$lpha_0 = A \cdot rac{\omega_1^2}{\omega_2^2} = 1.489 \cdot 10^6	ext{ rad/s}\cdot\Omega$$
-     $$lpha_2 = rac{A}{2} \left(1 - rac{\omega_1^2}{\omega_2^2}ight) = 3.276 \cdot 10^5	ext{ rad/s}\cdot\Omega$$
+     $$\alpha_0 = A \cdot \frac{\omega_1^2}{\omega_2^2} = 1.489 \cdot 10^6\text{ rad/s}\cdot\Omega$$
+     $$\alpha_2 = \frac{A}{2} \left(1 - \frac{\omega_1^2}{\omega_2^2}\right) = 3.276 \cdot 10^5\text{ rad/s}\cdot\Omega$$
    - For Section 2 (pole $\omega_4$):
-     $$lpha_{02} = A \cdot rac{\omega_3^2}{\omega_4^2} = 1.772 \cdot 10^6	ext{ rad/s}\cdot\Omega$$
-     $$lpha_{22} = rac{A}{2} \left(1 - rac{\omega_3^2}{\omega_4^2}ight) = 1.860 \cdot 10^5	ext{ rad/s}\cdot\Omega$$
+     $$\alpha_{02} = A \cdot \frac{\omega_3^2}{\omega_4^2} = 1.772 \cdot 10^6\text{ rad/s}\cdot\Omega$$
+     $$\alpha_{22} = \frac{A}{2} \left(1 - \frac{\omega_3^2}{\omega_4^2}\right) = 1.860 \cdot 10^5\text{ rad/s}\cdot\Omega$$
 
 4. Foster canonical component values:
    - **Section 1:**
-     - Series capacitor: $C_0 = rac{1}{lpha_0} = 671.648	ext{ nF}$
-     - Parallel tank capacitor: $C_2 = rac{1}{2 \cdot lpha_2} = 1.526\,\mu	ext{F}$
-     - Parallel tank inductor: $L_2 = rac{2 \cdot lpha_2}{\omega_2^2} = 2.049\,\mu	ext{H}$
-     - Tank 1 resonant frequency: $f_{	ext{res1}} = rac{1}{2\pi \sqrt{L_2 \cdot C_2}} = 90.000	ext{ kHz}$
+     - Series capacitor:
+       $$C_0 = \frac{1}{\alpha_0} = 671.648 \cdot 10^{-9}\text{ F} = 671.648\text{ nF}$$
+     - Parallel tank capacitor:
+       $$C_2 = \frac{1}{2 \cdot \alpha_2} = 1.526 \cdot 10^{-6}\text{ F} = 1.526\,\mu\text{F}$$
+     - Parallel tank inductor:
+       $$L_2 = \frac{2 \cdot \alpha_2}{\omega_2^2} = 2.049 \cdot 10^{-6}\text{ H} = 2.049\,\mu\text{H}$$
+     - Tank 1 resonant frequency:
+       $$f_{\text{res1}} = \frac{1}{2\pi \sqrt{L_2 \cdot C_2}} = 90.000\text{ kHz}$$
    - **Section 2:**
-     - Series capacitor: $C_{02} = rac{1}{lpha_{02}} = 564.371	ext{ nF}$
-     - Parallel tank capacitor: $C_{22} = rac{1}{2 \cdot lpha_{22}} = 2.687\,\mu	ext{F}$
-     - Parallel tank inductor: $L_{22} = rac{2 \cdot lpha_{22}}{\omega_4^2} = 778.95	ext{ nH} = 0.779\,\mu	ext{H}$
-     - Tank 2 resonant frequency: $f_{	ext{res2}} = rac{1}{2\pi \sqrt{L_{22} \cdot C_{22}}} = 110.000	ext{ kHz}$
+     - Series capacitor:
+       $$C_{02} = \frac{1}{\alpha_{02}} = 564.371 \cdot 10^{-9}\text{ F} = 564.371\text{ nF}$$
+     - Parallel tank capacitor:
+       $$C_{22} = \frac{1}{2 \cdot \alpha_{22}} = 2.687 \cdot 10^{-6}\text{ F} = 2.687\,\mu\text{F}$$
+     - Parallel tank inductor:
+       $$L_{22} = \frac{2 \cdot \alpha_{22}}{\omega_4^2} = 778.950 \cdot 10^{-9}\text{ H} = 778.95\text{ nH} = 0.779\,\mu\text{H}$$
+     - Tank 2 resonant frequency:
+       $$f_{\text{res2}} = \frac{1}{2\pi \sqrt{L_{22} \cdot C_{22}}} = 110.000\text{ kHz}$$
 
 <p align="center">
   <img src="docs/images/calc_analytical_synthesis.png" alt="Mathcad Foster Synthesis Calculation" width="600">
@@ -101,11 +109,11 @@ $$Z(s) = rac{lpha_0}{s} + rac{2lpha_2 s}{s^2 + \omega_2^2} + rac{lpha_{02}
 The dual-section Foster network is configured between matched source and load terminations:
 - **Signal Generator**: AC source $V_1$ with internal resistance $R_1 = 50\,\Omega$.
 - **Section 1**:
-  - Series capacitor: $C_1 = 671.648	ext{ nF}$
-  - Parallel resonant tank: $L_1 = 2.049\,\mu	ext{H}$ and $C_5 = 1.526\,\mu	ext{F}$ ($f_{p1} = 90	ext{ kHz}$)
+  - Series capacitor: $C_1 = 671.648\text{ nF}$.
+  - Parallel resonant tank: $L_1 = 2.049\,\mu\text{H}$ and $C_5 = 1.526\,\mu\text{F}$ ($f_{p1} = 90\text{ kHz}$).
 - **Section 2**:
-  - Series capacitor: $C_3 = 564.371	ext{ nF}$
-  - Parallel resonant tank: $L_2 = 778.95	ext{ nH}$ and $C_4 = 2.687\,\mu	ext{F}$ ($f_{p2} = 110	ext{ kHz}$)
+  - Series capacitor: $C_3 = 564.371\text{ nF}$.
+  - Parallel resonant tank: $L_2 = 778.95\text{ nH}$ and $C_4 = 2.687\,\mu\text{F}$ ($f_{p2} = 110\text{ kHz}$).
 - **Load**: Matched termination $R_2 = 50\,\Omega$.
 
 <p align="center">
@@ -128,9 +136,9 @@ Comprehensive small-signal AC frequency analysis was carried out in Micro-Cap ac
   <em>Figure 3 — Magnitude frequency response (dB(v(R2)))</em>
 </p>
 
-- **First Transmission Zero**: At $f = 90.071	ext{ kHz}$, transmission level drops to $-25.897	ext{ dB}$.
-- **Second Transmission Zero**: At $f = 110.069	ext{ kHz}$, transmission level drops to $-26.536	ext{ dB}$.
-- **Notch Delta**: Across the $\Delta f = 19.998	ext{ kHz}$ notch span, the attenuation variation is only $\Delta = -381.433	ext{ mdB}$.
+- **First Transmission Zero**: At $f = 90.071\text{ kHz}$, transmission level drops to $-25.897\text{ dB}$.
+- **Second Transmission Zero**: At $f = 110.069\text{ kHz}$, transmission level drops to $-26.536\text{ dB}$.
+- **Notch Delta**: Across the $\Delta f = 19.998\text{ kHz}$ notch span, the attenuation variation is only $\Delta = -381.433\text{ mdB}$.
 
 ### 4.2. Input Impedance Analysis $Z_{in}(f)$ and Phase
 
@@ -141,10 +149,10 @@ Comprehensive small-signal AC frequency analysis was carried out in Micro-Cap ac
 </p>
 
 The input impedance characteristic $Z_{in}(f) = |v(1)/i(R_1)|$ directly verifies the analytical design criteria:
-1. **Matching Frequency ($f_r = 95	ext{ kHz}$)**:
-   - At $f = 95.000	ext{ kHz}$, the input impedance is $|Z_{in}| = 52.021\,\Omega$ (closely matching the system $50\,\Omega$ characteristic impedance) with phase $	ext{ph}(v(1)) = -7.851^\circ$.
-2. **High-Frequency Region ($f = 200	ext{ kHz}$)**:
-   - At $f = 200.000	ext{ kHz}$, the input impedance remains $|Z_{in}| = 50.135\,\Omega$ with phase $	ext{ph}(v(1)) = -2.098^\circ$, verifying wideband termination performance.
+1. **Matching Frequency ($f_r = 95\text{ kHz}$)**:
+   - At $f = 95.000\text{ kHz}$, the input impedance is $|Z_{in}| = 52.021\,\Omega$ (closely matching the system $50\,\Omega$ characteristic impedance) with phase $\text{ph}(v(1)) = -7.851^\circ$.
+2. **High-Frequency Region ($f = 200\text{ kHz}$)**:
+   - At $f = 200.000\text{ kHz}$, the input impedance remains $|Z_{in}| = 50.135\,\Omega$ with phase $\text{ph}(v(1)) = -2.098^\circ$, verifying wideband termination performance.
 
 ---
 
